@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PointerSense settings</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0 auto; max-width: 680px; padding: 32px 24px 64px; font: 16px system-ui, -apple-system, "Segoe UI", sans-serif; color: #111827; }
+  h1 { font-size: 24px; display: flex; align-items: center; gap: 10px; margin: 0 0 24px; }
+  h1 img { width: 32px; height: 32px; }
+  section { margin: 0 0 20px; padding: 20px; border: 1px solid #e5e7eb; border-radius: 14px; }
+  h2 { margin: 0 0 4px; font-size: 18px; }
+  p.help { margin: 0 0 14px; color: #4b5563; font-size: 14px; }
+  .line { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 10px 0; }
+  input[type=password], input[type=number] { font: inherit; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 10px; }
+  input[type=password] { flex: 1; min-width: 240px; }
+  input[type=number] { width: 120px; }
+  input[type=checkbox] { width: 22px; height: 22px; }
+  button { font: inherit; min-height: 44px; padding: 0 16px; border: 1px solid #d1d5db; border-radius: 10px; background: #f9fafb; cursor: pointer; }
+  button.primary { background: #2563eb; border-color: #2563eb; color: #fff; }
+  button.danger { color: #b91c1c; }
+  button.confirm { background: #b91c1c; border-color: #b91c1c; color: #fff; }
+  button:focus-visible, input:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
+  .grid { display: grid; grid-template-columns: 1fr auto; gap: 12px 16px; align-items: center; }
+  .grid label small { display: block; color: #6b7280; font-size: 13px; }
+  .msg { font-size: 14px; }
+  .ok { color: #047857; }
+  .err { color: #b91c1c; }
+  .muted { color: #6b7280; font-size: 14px; }
+</style>
+</head>
+<body>
+  <h1><img src="../icons/icon-48.png" alt="">PointerSense settings</h1>
+
+  <section>
+    <h2>Claude API key</h2>
+    <p class="help">Used to resolve unclear clicks with Claude Haiku. Stored only in this browser's extension storage.</p>
+    <div class="line">
+      <input type="password" id="apiKey" autocomplete="off" spellcheck="false" placeholder="sk-ant-…">
+      <button id="saveKey" class="primary">Save</button>
+      <button id="testKey">Test key</button>
+      <button id="removeKey" class="danger">Remove</button>
+    </div>
+    <div class="line"><span id="keyStatus" class="muted"></span><span id="keyMsg" class="msg"></span></div>
+  </section>
+
+  <section>
+    <h2>Behavior</h2>
+    <p class="help">Changes apply to open pages immediately.</p>
+    <div class="grid">
+      <label for="llmEnabled">Use Claude for unclear clicks<small>Off = geometric correction only, and a choice panel when unclear</small></label>
+      <input type="checkbox" id="llmEnabled">
+      <label for="personalization">Learn from my corrections<small>Remembers your choices per site to improve later guesses</small></label>
+      <input type="checkbox" id="personalization">
+      <label for="threshold">Confidence threshold (0–1)<small>Above this, click automatically; below, show the choice panel</small></label>
+      <input type="number" id="threshold" min="0" max="1" step="0.05">
+      <label for="radius">Search radius (px, 10–120)<small>How far from the click to look for controls</small></label>
+      <input type="number" id="radius" min="10" max="120" step="1">
+      <label for="margin">Ambiguity margin (px, 0–60)<small>How much closer one control must be to count as a clear choice</small></label>
+      <input type="number" id="margin" min="0" max="60" step="1">
+      <label for="timeoutMs">Claude timeout (ms, 500–10000)<small>After this, fall back to the choice panel</small></label>
+      <input type="number" id="timeoutMs" min="500" max="10000" step="100">
+    </div>
+    <div class="line"><button id="resetSettings">Restore defaults</button><span id="settingsMsg" class="msg"></span></div>
+  </section>
+
+  <section>
+    <h2>Data</h2>
+    <p class="help" id="dataSummary">Loading…</p>
+    <div class="line">
+      <button id="exportCsv">Export logs (CSV)</button>
+      <button id="exportJson">Export logs (JSON)</button>
+    </div>
+    <div class="line">
+      <button id="clearLogs" class="danger">Clear logs</button>
+      <button id="clearCorrections" class="danger">Clear all corrections</button>
+      <span id="dataMsg" class="msg"></span>
+    </div>
+  </section>
+
+  <script type="module" src="options.js"></script>
+</body>
+</html>

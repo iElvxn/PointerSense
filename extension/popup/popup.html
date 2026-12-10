@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PointerSense</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; width: 280px; padding: 14px; font: 14px system-ui, -apple-system, "Segoe UI", sans-serif; color: #111827; }
+  h1 { margin: 0 0 12px; font-size: 16px; display: flex; align-items: center; gap: 8px; }
+  h1 img { width: 20px; height: 20px; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 4px 0; border-top: 1px solid #e5e7eb; }
+  .row small { display: block; color: #6b7280; font-size: 12px; }
+  .switch { position: relative; flex: none; width: 56px; height: 48px; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider { position: absolute; inset: 8px 0; border-radius: 16px; background: #d1d5db; cursor: pointer; transition: background .15s; }
+  .slider::before { content: ""; position: absolute; left: 4px; top: 4px; width: 24px; height: 24px; border-radius: 50%; background: #fff; transition: transform .15s; }
+  .switch input:checked + .slider { background: #2563eb; }
+  .switch input:checked + .slider::before { transform: translateX(24px); }
+  .switch input:disabled + .slider { opacity: .4; cursor: default; }
+  .switch input:focus-visible + .slider { outline: 3px solid #f59e0b; outline-offset: 2px; }
+  #status { margin: 10px 0 0; padding: 8px 10px; border-radius: 8px; background: #f3f4f6; }
+  #status.warn { background: #fef3c7; }
+  a { color: #2563eb; cursor: pointer; }
+  button.link { border: none; background: none; color: #2563eb; font: inherit; text-decoration: underline; cursor: pointer; }
+  button.link:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
+  footer button.link { min-width: 48px; min-height: 48px; padding: 0 8px; }
+  #status button.link { padding: 6px 4px; }
+  details { margin-top: 10px; border-top: 1px solid #e5e7eb; }
+  summary { min-height: 48px; display: flex; align-items: center; cursor: pointer; font-weight: 600; }
+  summary:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
+  details ul { margin: 0 0 8px; padding-left: 18px; font-size: 13px; color: #374151; }
+  details li { margin: 4px 0; }
+  footer { margin-top: 4px; text-align: right; }
+</style>
+</head>
+<body>
+  <h1><img src="../icons/icon-48.png" alt="">PointerSense</h1>
+
+  <div class="row">
+    <label for="enabled">On<small>Correct imprecise clicks</small></label>
+    <label class="switch"><input type="checkbox" id="enabled"><span class="slider"></span></label>
+  </div>
+  <div class="row">
+    <label for="site">This site<small id="origin">—</small></label>
+    <label class="switch"><input type="checkbox" id="site"><span class="slider"></span></label>
+  </div>
+
+  <p id="status">Loading…</p>
+  <details>
+    <summary>How it works</summary>
+    <ul>
+      <li>Clear click: nothing changes.</li>
+      <li>Near miss: it clicks the nearest control and outlines it.</li>
+      <li>Unclear: it asks Claude. If sure, it clicks and shows “Wrong?” for about 4 s (paused while you hover). “Wrong?” lets you choose again; it does not undo the click.</li>
+      <li>If unsure: pick from the panel with the mouse or keys 1–3. Esc cancels without clicking.</li>
+    </ul>
+  </details>
+  <footer><button type="button" class="link" id="options">Settings</button></footer>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

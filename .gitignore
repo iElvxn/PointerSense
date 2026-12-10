@@ -1,0 +1,10 @@
+node_modules/
+results/*.tmp
+.superpowers/
+
+# Local-only
+notes.txt
+*.pdf
+docs/
+report/
+results/

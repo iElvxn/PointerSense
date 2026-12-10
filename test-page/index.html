@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="pointersense-test" content="1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PointerSense test bench</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>PointerSense test bench</h1>
+  <span id="hook" class="pill">Extension not detected</span>
+</header>
+
+<main>
+  <form class="controls" id="controls" onsubmit="return false">
+    <label>Scenario
+      <select id="scenario">
+        <option value="all">All five</option>
+      </select>
+    </label>
+    <label>Target size
+      <select id="size">
+        <option value="small">Small (24 px, 4 px gap)</option>
+        <option value="medium">Medium (32 px, 8 px gap)</option>
+        <option value="large">Large (44 px, 12 px gap)</option>
+      </select>
+    </label>
+    <label><span>σ (px)<small>Gaussian scatter</small></span><input type="number" id="sigma" value="14" min="0" max="60" step="1"></label>
+    <label><span>Tremor (px)<small>4–6 Hz amplitude</small></span><input type="number" id="tremorAmp" value="6" min="0" max="40" step="1"></label>
+    <label><span>Habit rate<small>Share of trials on the habit target</small></span><input type="number" id="habitRate" value="0.7" min="0" max="1" step="0.1"></label>
+    <label><span>Trials<small>Per condition and scenario</small></span><input type="number" id="trials" value="40" min="1" max="500" step="1"></label>
+    <label><span>Warm-up<small>Trials before "full"</small></span><input type="number" id="warmup" value="20" min="0" max="500" step="1"></label>
+    <label>Seed<input type="number" id="seed" value="42" step="1"></label>
+    <fieldset>
+      <legend class="muted">Conditions</legend>
+      <label><input type="checkbox" name="cond" value="baseline" checked> Baseline (no correction)</label>
+      <label><input type="checkbox" name="cond" value="geometric" checked> Geometric only</label>
+      <label><input type="checkbox" name="cond" value="full-nopers" checked> Full, no personalization</label>
+      <label><input type="checkbox" name="cond" value="full" checked> Full + personalization</label>
+    </fieldset>
+    <label>Show click points<input type="checkbox" id="showMarkers" checked style="width:auto"></label>
+    <div class="buttons">
+      <button id="run" class="primary">Run simulation</button>
+      <button id="stop" disabled>Stop</button>
+      <button id="manual">Manual mode</button>
+    </div>
+    <p class="muted">Full conditions call Claude for unclear clicks (needs an API key in the extension). The same seeded click points are used for every condition.</p>
+  </form>
+
+  <div class="stage-wrap">
+    <div id="status">Ready.</div>
+    <div id="stage"></div>
+    <section class="results">
+      <h2>Results</h2>
+      <div id="table"><p class="muted">No results yet.</p></div>
+      <div class="buttons">
+        <button id="csv" disabled>Download CSV</button>
+        <button id="clear" disabled>Clear results</button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script type="module" src="results.js"></script>
+</body>
+</html>

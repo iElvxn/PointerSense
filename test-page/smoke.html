@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="pointersense-test" content="1">
+<title>PointerSense smoke test</title>
+<style>
+  body { font: 16px system-ui, sans-serif; margin: 40px; max-width: 720px; }
+  .row { display: flex; align-items: center; gap: 6px; margin: 28px 0; }
+  .tiny { width: 30px; height: 20px; padding: 0; font-size: 11px; }
+  .gap24 { gap: 24px; }
+  #log { margin-top: 24px; padding: 12px; min-height: 120px; background: #f3f4f6; border-radius: 8px;
+         font: 14px ui-monospace, monospace; white-space: pre-wrap; }
+  h2 { font-size: 16px; margin: 32px 0 0; }
+  p.hint { color: #4b5563; margin: 4px 0; }
+</style>
+</head>
+<body>
+<h1>PointerSense smoke test</h1>
+<p>Each activated control adds a line below. One click should add <strong>at most one</strong> line.</p>
+
+<h2>1. Two tiny buttons, 6 px apart</h2>
+<p class="hint">Centre of a button: logged at once, no spinner. The gap: spinner, then a toast or the choice panel.</p>
+<div class="row">
+  <button class="tiny" data-name="Reply" data-ps-target="reply">Rep</button>
+  <button class="tiny" data-name="Reply all" data-ps-target="reply-all">All</button>
+</div>
+
+<h2>2. One button with space around it</h2>
+<p class="hint">Click ~15 px to the right of it: it is activated instantly (geometric redirect).</p>
+<div class="row gap24">
+  <button data-name="Save" data-ps-target="save">Save</button>
+</div>
+
+<h2>3. Text field next to a button</h2>
+<p class="hint">Click inside the field: the caret is placed, nothing is intercepted.</p>
+<div class="row">
+  <input type="text" placeholder="Type here" style="width: 200px">
+  <button data-name="Search" data-ps-target="search">Search</button>
+</div>
+
+<h2>4. Checkbox and link</h2>
+<div class="row gap24">
+  <label><input type="checkbox" data-name="Agree" data-ps-target="agree"> Agree</label>
+  <a href="#nowhere" data-name="Terms link" data-ps-target="terms-link">Terms</a>
+</div>
+
+<div id="log">Activated:</div>
+
+<script>
+  const log = document.getElementById('log');
+  document.addEventListener('click', (e) => {
+    const el = e.target.closest('[data-name]');
+    if (!el) return;
+    if (el.tagName === 'A') e.preventDefault();
+    const t = new Date().toLocaleTimeString();
+    log.textContent += `\n${t}  ${el.dataset.name}${e.isTrusted ? '' : '  (via PointerSense)'}`;
+  });
+</script>
+</body>
+</html>
